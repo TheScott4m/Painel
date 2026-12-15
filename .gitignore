@@ -1,0 +1,18 @@
+# Visual Studio / C++ build artifacts
+x64/
+Debug/
+Release/
+Painel/
+.vs/
+*.obj
+*.pdb
+*.exe
+*.ilk
+*.exp
+*.lib
+*.tlog
+*.log
+*.lastbuildstate
+*.suo
+*.user
+*.vcxproj.user
