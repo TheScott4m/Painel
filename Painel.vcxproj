@@ -46,23 +46,15 @@
   <ItemGroup>
     <ClInclude Include="aim_config.h" />
     <ClInclude Include="app.h" />
-    <ClInclude Include="bypass_cleaner.h" />
-    <ClInclude Include="config_manager.h" />
     <ClInclude Include="custom_widgets.h" />
-    <ClInclude Include="discord_manager.h" />
     <ClInclude Include="esp_renderer.h" />
-    <ClInclude Include="hashes.hpp" />
     <ClInclude Include="i18n.h" />
     <ClInclude Include="icons.h" />
-    <ClInclude Include="login_gate.h" />
     <ClInclude Include="logo_data.h" />
     <ClInclude Include="logo_texture.h" />
     <ClInclude Include="menu.h" />
-    <ClInclude Include="overlay.h" />
     <ClInclude Include="profile_assets.h" />
     <ClInclude Include="roboto_font.h" />
-    <ClInclude Include="security_shield.h" />
-    <ClInclude Include="supabase_auth.h" />
     <ClInclude Include="tab_icons_bytes.h" />
     <ClInclude Include="imgui\imgui.h" />
     <ClInclude Include="imgui\imgui_dx11_shaders.h" />
@@ -72,9 +64,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="custom_widgets.cpp" />
-    <ClCompile Include="discord_manager.cpp" />
     <ClCompile Include="icons.cpp" />
-    <ClCompile Include="login_gate.cpp" />
     <ClCompile Include="logo_texture.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="menu.cpp" />

@@ -2,23 +2,20 @@
 #include "i18n.h"
 #include "app.h"
 #include "aim_config.h"
-#include "config_manager.h"
 #include "custom_widgets.h"
-#include "bypass_cleaner.h"
 #include "icons.h"
 #include "profile_assets.h"
 #include "logo_data.h"
 #include "logo_texture.h"
 #include "roboto_font.h"
-#include "overlay.h"
-#include "discord_manager.h"
 #include <imgui_internal.h>
 #include <cstdio>
 #include <cmath>
 #include <string>
 #include <vector>
 
-extern Overlay* g_overlay;
+static const char* kProfileDisplayName = "User";
+static const char* kProfileHandleName = "@user";
 
 static ID3D11ShaderResourceView* CreateTextureFromRGBA(ID3D11Device* device, const unsigned char* data, int width, int height) {
     if (!device || !data || width <= 0 || height <= 0) return nullptr;
@@ -102,7 +99,6 @@ void Menu::Initialize(ID3D11Device* device) {
 
     if (device) {
         device_ptr = device;
-        DiscordManager::Get().Initialize();
         Icons::Initialize(device);
         avatar_texture = CreateTextureFromRGBA(device, g_pfp_avatar_data, g_pfp_avatar_width, g_pfp_avatar_height);
         banner_texture = CreateTextureFromRGBA(device, g_pfp_banner_data, g_pfp_banner_width, g_pfp_banner_height);
@@ -248,8 +244,7 @@ void Menu::RenderInstance(App& app, EspOptions& opts, EspColors& colors,
         float avatar_cy = win_pos.y + 406.0f;
         float avatar_r = 14.0f;
 
-        ID3D11ShaderResourceView* avatarSrv = DiscordManager::Get().GetAvatarTexture(device_ptr);
-        if (!avatarSrv) avatarSrv = avatar_texture;
+        ID3D11ShaderResourceView* avatarSrv = avatar_texture;
 
         if (avatarSrv) {
             draw->AddImageRounded((ImTextureID)avatarSrv,
@@ -262,7 +257,7 @@ void Menu::RenderInstance(App& app, EspOptions& opts, EspColors& colors,
             draw->AddCircleFilled(ImVec2(avatar_cx, avatar_cy), avatar_r, IM_COL32(28, 28, 34, 255), 24);
             draw->AddCircle(ImVec2(avatar_cx, avatar_cy), avatar_r, IM_COL32(88, 101, 242, 180), 24, 1.2f);
 
-            std::string disp = DiscordManager::Get().GetDisplayName();
+            std::string disp = kProfileDisplayName;
             char initial = disp.empty() ? 'U' : static_cast<char>(toupper(static_cast<unsigned char>(disp[0])));
             char initStr[2] = { initial, '\0' };
             ImFont* font_b = font_bold ? font_bold : font_regular;
@@ -272,11 +267,11 @@ void Menu::RenderInstance(App& app, EspOptions& opts, EspColors& colors,
             if (font_b) ImGui::PopFont();
         }
 
-        std::string dispName = DiscordManager::Get().GetDisplayName();
+        std::string dispName = kProfileDisplayName;
         if (dispName.length() > 12) {
             dispName = dispName.substr(0, 10) + "..";
         }
-        std::string handleName = DiscordManager::Get().GetHandleName();
+        std::string handleName = kProfileHandleName;
         if (handleName.length() > 14) {
             handleName = handleName.substr(0, 12) + "..";
         }
@@ -550,18 +545,14 @@ void Menu::RenderInstance(App& app, EspOptions& opts, EspColors& colors,
                 }
 
                 if (Widgets::CustomButton(i18n::T(i18n::Key::BtnCleaner), ImVec2(ImGui::GetContentRegionAvail().x, 34.0f), dt)) {
-                    if (g_overlay) {
-                        g_overlay->Hide();
-                    }
-                    BypassCleaner::RunConsole(&app);
                 }
                 Widgets::EndCard(&left_scroll_target, &left_scroll_current, dt);
             }
 
             ImGui::SetCursorScreenPos(ImVec2(win_pos.x + 414.0f, win_pos.y + 50.0f));
             if (Widgets::BeginCard(i18n::T(i18n::Key::CardInfo), ImVec2(card_w, card_h), &right_scroll_target, &right_scroll_current, dt)) {
-                std::string infoName = DiscordManager::Get().GetDisplayName();
-                std::string infoHandle = DiscordManager::Get().GetHandleName();
+                std::string infoName = kProfileDisplayName;
+                std::string infoHandle = kProfileHandleName;
                 std::string fullDisplay = infoName;
                 if (!infoHandle.empty() && infoHandle != "User" && infoHandle != ("@" + infoName)) {
                     fullDisplay += " (" + infoHandle + ")";

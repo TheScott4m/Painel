@@ -4,15 +4,12 @@
 #include <imgui_impl_win32.h>
 #include <imgui_impl_dx11.h>
 
-#include "login_gate.h"
 #include "menu.h"
 #include "app.h"
-#include "overlay.h"
 
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "dxgi.lib")
 
-Overlay* g_overlay = nullptr;
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 static ID3D11Device* g_pd3dDevice = nullptr;
@@ -81,10 +78,6 @@ static LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
     ImGui_ImplWin32_EnableDpiAwareness();
-
-    if (!LoginGate::Run()) {
-        return 0;
-    }
 
     const int screenW = GetSystemMetrics(SM_CXSCREEN);
     const int screenH = GetSystemMetrics(SM_CYSCREEN);
